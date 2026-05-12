@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verificação de Documento — Danniela Barreiros Lima</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:#f0f4f8;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem}
+.card{background:#fff;border-radius:16px;padding:2rem;max-width:500px;width:100%;box-shadow:0 4px 20px rgba(0,0,0,0.10)}
+.badge{display:inline-flex;align-items:center;gap:6px;background:#e8f5e9;color:#2e7d32;font-size:13px;font-weight:600;padding:6px 16px;border-radius:20px;margin-bottom:1.5rem}
+h1{font-size:22px;font-weight:700;margin-bottom:4px;color:#111}
+.sub{font-size:14px;color:#777;margin-bottom:1.5rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1.5rem}
+.meta{background:#f7f7f7;border-radius:8px;padding:12px}
+.meta-label{font-size:11px;color:#aaa;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:3px}
+.meta-value{font-size:14px;font-weight:600;color:#222}
+.codigo-box{background:#1a1a2e;border-radius:10px;padding:16px;margin-bottom:1.5rem;text-align:center}
+.codigo-label{font-size:11px;color:#888;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.codigo{font-family:monospace;font-size:22px;font-weight:700;letter-spacing:5px;color:#fff}
+.qr-section{display:flex;align-items:center;gap:1.5rem;margin-bottom:1.5rem;padding:1rem;background:#f7f7f7;border-radius:10px}
+.qr-info{flex:1}
+.qr-info p{font-size:13px;color:#555;margin-bottom:4px}
+.qr-info strong{font-size:14px;color:#111;word-break:break-all}
+.footer{font-size:11px;color:#bbb;text-align:center;border-top:1px solid #eee;padding-top:1rem;margin-top:0.5rem}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="badge">✔ Documento Autêntico</div>
+  <h1>Danniela Barreiros Lima</h1>
+  <p class="sub">Verificação de autenticidade do documento</p>
+  <div class="grid">
+    <div class="meta"><div class="meta-label">Emitido em</div><div class="meta-value" id="dataEmissao">—</div></div>
+    <div class="meta"><div class="meta-label">Válido até</div><div class="meta-value" id="dataValidade">—</div></div>
+    <div class="meta"><div class="meta-label">Titular</div><div class="meta-value">Danniela B. Lima</div></div>
+    <div class="meta"><div class="meta-label">Status</div><div class="meta-value" style="color:#2e7d32">● Ativo</div></div>
+  </div>
+  <div class="codigo-box">
+    <div class="codigo-label">Código de verificação</div>
+    <div class="codigo">DBL-2025-48F3E7A2</div>
+  </div>
+  <div class="qr-section">
+    <div id="qrcode"></div>
+    <div class="qr-info">
+      <p>Escaneie para verificar em:</p>
+      <strong>verificar-danniela.tiiny.site</strong>
+      <p style="margin-top:8px;font-size:11px;color:#aaa">QR Code gerado automaticamente</p>
+    </div>
+  </div>
+  <p class="footer">Este documento foi emitido digitalmente. A autenticidade pode ser confirmada pelo código acima.</p>
+</div>
+<script>
+const hoje = new Date();
+const validade = new Date(hoje);
+validade.setFullYear(validade.getFullYear() + 1);
+const fmt = d => d.toLocaleDateString("pt-BR", {day:"2-digit",month:"2-digit",year:"numeric"});
+document.getElementById("dataEmissao").textContent = fmt(hoje);
+document.getElementById("dataValidade").textContent = fmt(validade);
+new QRCode(document.getElementById("qrcode"), {text:"https://verificar-danniela.tiiny.site",width:120,height:120,correctLevel:QRCode.CorrectLevel.H});
+</script>
+</body>
+</html>
